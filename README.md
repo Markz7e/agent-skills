@@ -1,57 +1,36 @@
-# agent-skills
+# Agent Skills
 
 Model- and platform-agnostic Agent Skills in standardized `SKILL.md` format for any LLM.
 
+This repository is a growing collection of reusable, structured workflows and agent protocols built around the open **Agent Skills** standard (`<skill-name>/SKILL.md`). Each skill is self-contained, dependency-free at the prompt level, and designed to work across Gemini/Antigravity, Claude, GPT, and open-source LLMs with minimal adaptation.
+
 ---
 
-## Skills Catalog
+## Skills Index
 
-### Consensus (`consensus/`)
-
-| Skill | Role | Description |
+| Category | Skills Included | Overview |
 | :--- | :--- | :--- |
-| [`quorum-spec-consensus`](./consensus/quorum-spec-consensus/SKILL.md) | Orchestrator | Runs $N$ parallel, clean-context instances of `spec-extractor-worker` across diverse models or sampling trajectories to detect hallucinations, omissions, and missing specifications via quorum consensus, enforcing a blocking HITL gate. |
-| [`spec-extractor-worker`](./consensus/spec-extractor-worker/SKILL.md) | Worker | Atomic specification extractor that exhaustively extracts features, contracts, source anchors, and explicit `MISSING_SPEC` gaps in strict JSON with zero extrapolation. |
-
-#### Consensus Workflow
-
-```text
-Source Document
-       │
-       ▼
-quorum-spec-consensus (Orchestrator)
-       ├──► spec-extractor-worker (Run A) ──┐
-       ├──► spec-extractor-worker (Run B) ──┼──► Fan-In Diff + HITL Gate ──► VERIFIED_SPEC.md
-       └──► spec-extractor-worker (Run C) ──┘
-```
+| [**`consensus/`**](./consensus/README.md) | [`quorum-spec-consensus`](./consensus/quorum-spec-consensus/SKILL.md), [`spec-extractor-worker`](./consensus/spec-extractor-worker/SKILL.md) | N-modular quorum consensus workflow for extracting and verifying software specifications with a blocking HITL gate. |
 
 ---
 
 ## How to Use
 
-Each skill is self-contained inside its own directory (`<skill-name>/SKILL.md`) using standard YAML frontmatter (`name`, `description`) and structured Markdown instructions.
+Each skill lives in its own directory (`<skill-name>/SKILL.md`) with standard YAML frontmatter (`name`, `description`) and structured Markdown instructions.
 
-### 1. Antigravity / Gemini CLI
-Copy or symlink the desired skill folders into your global skills directory:
-```bash
-# Global (all workspaces)
-~/.gemini/config/skills/<skill-name>/SKILL.md
-```
+* **Antigravity / Gemini CLI:** Copy or symlink the skill folder(s) into `~/.gemini/config/skills/`
+* **Claude Code:** Copy or symlink the skill folder(s) into `~/.claude/skills/`
+* **Project-Local (Cross-Platform):** Place the skill folder(s) inside `.agents/skills/` at the root of your repository
+* **Any LLM / Custom Script / OSS Models:** Inject the contents of `SKILL.md` directly into your system prompt or agent orchestration framework
 
-### 2. Claude Code
-Copy or symlink the desired skill folders into:
-```bash
-~/.claude/skills/<skill-name>/SKILL.md
-```
+---
 
-### 3. Project-Local (Cross-Platform Convention)
-Place the skill folders in your repository's `.agents/skills/` directory so multiple agent harnesses can discover them automatically:
-```bash
-.agents/skills/<skill-name>/SKILL.md
-```
+## Author & Links
 
-### 4. Any LLM / Custom Script / OSS Models
-Because skills are plain structured Markdown, you can inject any `SKILL.md` directly into a system prompt or agent framework (LangGraph, CrewAI, AutoGen, custom API calls, etc.).
+Created and maintained by **Marcos Barrera (`@Markz7e`)**.
+
+* Website & Blog: [mmbe.dev](https://mmbe.dev/)
+* GitHub: [@Markz7e](https://github.com/Markz7e)
 
 ---
 
